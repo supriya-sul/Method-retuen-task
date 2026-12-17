@@ -1,0 +1,354 @@
+Q 1) 1. Write methods to calculate the square of given number and then use that result to calculate the
+cube given number.
+
+
+
+package method_return_17_dec_practise;
+
+public class signature_method_square_cube {
+             int squ(int n ){
+		int squ=n*n;
+		return squ;
+	}
+	
+	void cube(int squ_result) {
+		int cube=squ_result*squ_result*squ_result;
+		System.out.println(squ_result +" cube is:"+cube);
+	}
+}
+
+//caller 
+ 
+package method_return_17_dec_practise;
+
+public class caller_method_square_cube {
+public static void main(String[] args) {
+	signature_method_square_cube obj = new signature_method_square_cube();
+
+	   int squ_result= obj.squ(12);
+	   System.out.println("square result is:"+squ_result);
+	   
+
+	   obj.cube(squ_result);
+	   
+ }
+}
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+Q2) Write a method to calculate total marks of 3 subjects and return it.
+Pass the result to another method to calculate the percentage
+
+
+package method_return_17_dec_practise;
+public class signature_method_marks_percentage {
+   
+	
+	int marks (int English, int Chemistry,int physics) {
+
+		int total_marks = English+ Chemistry+ physics;
+	    return total_marks;
+	   
+	}
+	void percentage(int total_marks) {
+	    double percentage = (total_marks / 300.0) * 100;
+	    System.out.println("Percentage is: "+ percentage);
+		
+	}
+}
+
+//////caller  
+package method_return_17_dec_practise;
+
+public class caller_method_marks_percentage {
+public static void main(String[] args) {
+	signature_method_marks_percentage obj=new signature_method_marks_percentage();
+	
+	int total_ma = obj.marks(67,87,78);
+	System.out.println("total marks:"+ total_ma);
+	
+	 obj.percentage(total_ma);
+	
+	 
+	
+ }
+}
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+Q3) Create a method to calculate the product's price of two numbers and return it.
+Use that result in another method to calculate 10% discount on the product.
+
+//SIGNATURE
+package method_return_17_dec_practise;
+
+public class signature_method_product_price {
+	double calculte_pro_proice(double pro1,double pro2){
+	  double  price_total= pro1 + pro2;
+	 return price_total;
+	  
+	
+  }
+	 void discount(double price_total) {
+		  double discount = price_total * 10 / 100.0;
+		  
+         System.out.println("Discount is: " + discount);
+          double final_price = price_total-discount;
+          System.out.println("Final Price of products:"+final_price);
+	   
+	 }
+}
+
+
+//CALLER 
+package method_return_17_dec_practise;
+
+public class caller_method_product_price {
+public static void main(String[] args) {
+	signature_method_product_price obj =new signature_method_product_price();
+	
+	double price_total = obj.calculte_pro_proice(230,50);
+	System.out.println("Total Product price: "+ price_total);
+	
+	obj.discount(price_total);
+	
+	
+ }
+}
+
+
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+Q 4) Write a method to calculate annual salary from monthly salary and return it. Use that result in
+another method to calculate bonus (e.g., 15%).
+
+//SIGNATURE 
+
+package method_return_17_dec_practise;
+
+public class employee_salry_signature_method {
+  double annual_salary(double salary) {
+	  double annual_salary= 12*salary;
+	 return annual_salary;
+	  
+  }
+  
+  void bonus(double annual_salary) {
+	 double bonus = annual_salary * 15 / 100.0;
+	    System.out.println("Bonus is: " + bonus);
+  }
+}
+
+
+package method_return_17_dec_practise;
+
+public class caller_method_employye_salary {
+public static void main(String[] args) {
+	employee_salry_signature_method obj =new employee_salry_signature_method();
+	
+	//first method
+    double annual_sal=obj.annual_salary(30000.678);
+	System.out.println("Annual package is:" +annual_sal);
+	
+	//second method 
+	obj.bonus(annual_sal); 
+	
+}
+}
+
+
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+Q 5) Accept the number if number is even then print square other print its cube.
+//SIGNATURE 
+package method_return_17_dec_practise;
+
+public class signature_method_even_sq_otherwise_cube {
+   void even_num(int n) {
+	   
+	   if(n%2==0) {
+		  System.out.println("Number is Even and its square is: "+ n*n); 
+	   }else
+	   {
+		   System.out.println("Number is odd and its cube is: "+ n*n); 
+	   }
+   }
+}
+
+//CALLER 
+package method_return_17_dec_practise;
+
+public class caller_method_even_sq_otherwise_cube {
+public static void main(String[] args) {
+	signature_method_even_sq_otherwise_cube obj = new signature_method_even_sq_otherwise_cube();
+	
+	//method 1 (square)
+	obj.even_num(16);
+	 
+	
+			
+}
+}
+
+
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+Q 6) Accpet the number and check it is prime or not. [method] print text msg should be in main only..
+
+
+
+package method_return_17_dec_practise;
+
+public class signature_method_prime_number_check {
+//	6. Accpet the number and check it is prime or not. [method]
+//			>> print text msg should be in main only.
+	
+	boolean  prime_num(int n ) {
+	  int count =0 ;
+	  
+	  for(int i =1;i<=n;i++) {
+		  
+		  if(n%i==0) {
+			  count++;
+			  
+		  }
+	  }
+	  if(count ==2 ) {
+		  return true;
+//		  System.out.println(n+ ":  Prime Number");
+		  
+	  }
+	  else {
+		  return false;
+//		  System.out.println(n+ ": is Not Prime Number");
+		  }
+  }
+}
+
+
+
+
+
+
+package method_return_17_dec_practise;
+
+public class caller_method_prime_number_check {
+	public static void main(String[] args) {
+		
+	
+	signature_method_prime_number_check obj= new signature_method_prime_number_check();
+	
+
+//	obj.prime_num(16);
+	boolean  prime_num = obj.prime_num(12);
+	
+	if(prime_num==true) {
+		  System.out.println("Prime Number");
+	}else {
+		  System.out.println("Not Prime Number");
+	}
+}
+}
+
+  
+       
+
+    
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+Q 7)  Accpet the number and check it is Perfect or not. [method]  print text msg should be in main only..
+package method_return_17_dec_practise;
+
+public class Signature_1for_perfect_number {
+  boolean check_perfect_num(int n ){
+	  
+	  int sum =0;
+	   for(int i =1 ;i<n;i++) {
+		   if(n%i==0) {
+			   sum = sum+i;
+			   
+		   }
+		   
+	   }
+	   if(sum==n) {
+		   return true;
+	   }else { 
+
+		   return false;
+		   }
+	   
+	}
+}
+
+
+
+
+package method_return_17_dec_practise;
+
+public class caller_for_perfect_number {
+public static void main(String[] args) {
+	Signature_1for_perfect_number obj = new Signature_1for_perfect_number();
+	
+	//method
+	
+
+    boolean perfect_check = obj.check_perfect_num(4);
+    if(perfect_check==true) {
+		  System.out.println("Perfect Number");
+	}else {
+		  System.out.println("Not Perfect Number");
+	}
+}
+}
+
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+Q 8) Write a method to accept Employee's basic salary.
+calculate DA[10% on basic] , HRA[15% on basic] & GrossSalary [ basicSalary+ DA + HRA ]
+Use that methods to calculate DA , HRA & GrossSalary.5)		
+
+
+package method_return_17_dec_practise;
+
+public class signature_basic_salry_find_gross_salry {
+	double emp_salary_DA(double salary) {
+		  
+		  double DA=  salary * 10 / 100.0;
+//		  System.out.println(DA);
+		  return DA;
+		  
+	  }
+	
+	double HRA(double salary) {
+		double HRA= salary * 15 / 100.0;
+		return HRA;
+	}
+	
+	double Gross_salary(double salary, double DA, double HRA) {
+         double Gross_salary = salary + DA + HRA;
+         return Gross_salary;
+	}
+	
+}
+
+
+package method_return_17_dec_practise;
+
+public class caller_basic_salry_find_gross_salry {
+	public static void main(String[] args) {
+		
+	
+	signature_basic_salry_find_gross_salry obj = new signature_basic_salry_find_gross_salry();
+	 double Salary = 45000;
+	 
+	double da_of_salary=obj.emp_salary_DA(Salary);
+	System.out.println("DA Of basic salary is: "+da_of_salary);
+	
+	double HRA_SALARY = obj.HRA(Salary);
+	System.out.println("HRA Of basic salAry is: "+HRA_SALARY);
+	
+	double emp_Gross_salary =obj.Gross_salary(Salary, da_of_salary, HRA_SALARY);
+	System.out.println("Gross salary is: "+emp_Gross_salary);
+	
+}
+	
+}
+
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+
+
+
+
